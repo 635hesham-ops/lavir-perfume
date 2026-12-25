@@ -1,0 +1,8 @@
+const KEY="lavir_products_v1";let products=JSON.parse(localStorage.getItem(KEY)||"null")||[
+{id:1,name:"عطر رجالي فاخر",price:850,category:"رجالي",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"عطر أنثوي أنيق",price:920,category:"حريمي",image:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"عطر للجنسين",price:780,category:"يونيسكس",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=80"}];
+const money=n=>Number(n).toLocaleString("ar-EG");function save(){localStorage.setItem(KEY,JSON.stringify(products));render()}
+function render(){document.querySelector("#adminProducts").innerHTML=products.map(p=>`<div class="admin-row"><div><b>${p.name}</b><div class="meta">${p.category} • ${money(p.price)} ج.م</div></div><button class="delete" onclick="del(${p.id})">حذف</button></div>`).join("")||'<p class="empty">لا توجد منتجات بعد.</p>'}
+function del(id){if(confirm("هل تريد حذف المنتج؟")){products=products.filter(p=>p.id!==id);save()}}
+document.querySelector("#productForm").onsubmit=e=>{e.preventDefault();products.push({id:Date.now(),name:document.querySelector("#pName").value.trim(),price:Number(document.querySelector("#pPrice").value),category:document.querySelector("#pCategory").value,image:document.querySelector("#pImage").value.trim()});e.target.reset();save()};render();

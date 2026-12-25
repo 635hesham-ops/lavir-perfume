@@ -1,0 +1,10 @@
+{
+  "name": "LAVIR PERFUME",
+  "short_name": "LAVIR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "lang": "ar",
+  "dir": "rtl"
+}
